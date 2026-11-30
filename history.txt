@@ -1,0 +1,190 @@
+    1  ls
+    2  mkdir docker assignment
+    3  ls
+    4  cd assignment/
+    5  ls
+    6  git init
+    7  git branch -m main
+    8  git add README.md
+    9  git commit -m "first commit"
+   10  git branch -M main
+   11  git remote add origin https://github.com/cmakTC/Docker-Assignment.git
+   12  git push -u origin main
+   13  ls
+   14  ls -a
+   15  git echo "# Docker-Assignment" >> README.md
+   16  echo "# Docker-Assignment" >> README.md
+   17  ls
+   18  git add README.md 
+   19  git commit "First commit"
+   20  git commit -m "First commit"
+   21  git config --global --edit
+   22  ls
+   23  git push
+   24  git push -u origin main
+   25  git push
+   26  [200~echo "# Docker-Assignment" >> README.md~
+   27  git push --set-upstream origin main
+   28  sudo apt update && sudo apt install git -y
+   29  ssh-keygen -t ed25519 -C "Calvin.Mak@techconsulting.tech"
+   30  ls
+   31  cd assignment/
+   32  ls
+   33  ls -a
+   34  cat ~/.ssh/id_ed25519.pub
+   35  git push
+   36  git push --set-upstream origin main
+   37  ssh-keygen -t ed25519 -C "cmakTC@github.com"
+   38  y
+   39  ssh-keygen -t ed25519 -C "cmakTC@github.com"
+   40  cat ~/.ssh/id_ed25519.pub
+   41  ssh -T cmakTC@github.com
+   42  ssh-keygen -t ed25519 -C "Calvin.Mak@techconsulting.tech"
+   43  cat ~/.ssh/id_ed25519.pub
+   44  ssh -T Calvin.Mak@techconsulting.tech
+   45  ssh -T Calvin.Mak@techconsulting.tech@github.com
+   46  ssh -T git@github.com
+   47  ls
+   48  git push
+   49  git push --set-upstream origin main
+   50  git push
+   51  git push origin main
+   52  git remote
+   53  git remote set-url origin git@github.com:cmakTC/Docker-Assignment.git
+   54  ls
+   55  git push
+   56  git push --set-upstream origin main
+   57  ls
+   58  mkdir docker-lab
+   59  cd docker-lab/
+   60  vim index.html
+   61  vim DockerFile
+   62  ls
+   63  vim Dockerfile
+   64  docker
+   65  sudo apt install docker.io  
+   66  docker
+   67  docker build -t cloud-lab-web:1.0
+   68  docker ps
+   69  sudo docker biuld -t cloud-lab-web:1.0
+   70  sudo groupadd docker sudo
+   71  sudo useradd -aG  docker sudo
+   72  sudo usermod -aG  docker sudo
+   73  sudo usermod -aG sudo docker
+   74  groupadd docker
+   75  sudo usermod -aG sudo $USER
+   76  sudo usermod -aG docker $USER
+   77  cat /etc/docker
+   78  cat /etc/passwd
+   79  cat /etc/groups
+   80  cat /etc/group
+   81  groups docker
+   82  getent group docker
+   83  docker build -t cloud-lab-web:1.0
+   84  sudo docker build -t cloud-lab-web:1.0
+   85  reboot
+   86  sudo reboot
+   87  ls
+   88  cd assignment/
+   89  ls
+   90  cd docker-lab/
+   91  ls
+   92  git add .
+   93  git commit -m "Added dockerfile"
+   94  git push
+   95  ls
+   96  vim index.html
+   97  ls
+   98  docker build -t cloud-lab-web:1.0
+   99  cat Dockerfile 
+  100  docker
+  101  docker build -t cloud-lab-web:1.0
+  102  docker build -t cloud-lab-web:1.0 .
+  103  docker run -d --name lab-web -p 127.0.0.1:8080:80 cloud-lab-web:1.0
+  104  curl -fsS http://127.0.0.1:8080/
+  105  docker stop lab-web
+  106  docker ps -a
+  107  docker ps
+  108  docker ps -a
+  109  docker network create --driver bridge lab-net
+  110  docker network connect lab-net lab-web
+  111  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  112  wget: bad address 'lab-web'
+  113  sudo apt install wget
+  114  docker network inspect lab-net --format '{{range .Containers}}{{.Name}} {{end}}'
+  115  ls
+  116  cd ..
+  117  ls
+  118  cd docker-lab/
+  119  ls
+  120  docker network connect lab-net lab-web
+  121  docker run -d --name lab-web -p 127.0.0.1:8080:80 cloud-lab-web:1.0
+  122  docker ps
+  123  docker start lab-web
+  124  ls
+  125  ps
+  126  docker ps
+  127  docker network connect lab-net lab-web
+  128  docker network inspect lab-net --format '{{range .Containers}}{{.Name}} {{end}}'
+  129  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  130  docker disconnect lab-net
+  131  docker network disconnect lab-net
+  132  docker network disconnect lab-net lab-web
+  133  docker network ps
+  134  docker network
+  135  docker network ls
+  136  docker run --rm --network lab-net alpine:3.22 wget -qO- http://lab-web/
+  137  docker network connect lab-net lab-web
+  138  docker volume create lab-data
+  139  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  140  docker exec lab-writer sh -c 'echo "saved in volume" > /data/notes.txt'
+  141  docker exec lab-writer sh -c 'echo "saved in container" > /tmp/local.txt'
+  142  docker stop lab-writer
+  143  ls
+  144  cat /data/notes.txt
+  145  cat /tmp/local.txt
+  146  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  147  docker exec lab-writer cat /data/notes.txt
+  148  docker start lab-writer
+  149  docker exec lab-writer cat /data/notes.txt
+  150  docker exec lab-writer cat /tmp/local.txt
+  151  docker stop lab-writer
+  152  docker rm lab-writer
+  153  docker run -d --name lab-writer --mount type=volume,source=lab-data,target=/data alpine:3.22 sleep 3600
+  154  docker exec lab-writer cat /data/notes.txt
+  155  docker exec lab-writer cat /tmp/local.txt
+  156  docker volume inspect labdata
+  157  docker volume inspect lab-data
+  158  ls
+  159  cd assignment/
+  160  ls
+  161  cd docker-lab/
+  162  ls
+  163  vim site/index.html
+  164  sudo vim site/index.html
+  165  touch site/index.html
+  166  mkdir index
+  167  rm index
+  168  rm -rf index
+  169  mkdir site >> echo "<h1>This is a new website</h1>" >> site/index.html
+  170  mkdir site && echo "<h1>This is a new website</h1>" > site/index.html
+  171  cat site/index.html
+  172  docker run -d --name lab-bind -p 127.0.0.1:8081:80 --mount "type=bind,source=$(pwd)/site,target=/usr/share/nginx/html,readonly" cloud-lab-web:1.0
+  173  curl -fsS http://127.0.0.1:8081/
+  174  docker ps
+  175  curl -fsS http://127.0.0.1:8081/
+  176  history
+  177  history > ../history.txt
+  178  cat ../history.txt
+  179  docker inspect lab-bind
+  180  docker inspect lab-bind > ../lab-bind.txt
+  181  ls
+  182  vim site/index.html
+  183  curl -fsS http://127.0.0.1:8081/
+  184  docker stop lab-bind
+  185  docker rm lab-bind
+  186  docker run -d --name lab-bind -p 127.0.0.1:8081:80 cloud-lab-web:1.0
+  187  curl -fsS http://127.0.0.1:8081/
+  188  cat site/index.htm
+  189  cat site/index.html
+  190  history > ../history.txt
